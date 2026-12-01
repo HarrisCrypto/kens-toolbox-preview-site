@@ -841,8 +841,6 @@ select[aria-invalid="true"] { border-color: var(--accent); }
   background: var(--surface);
 }
 
-.area-also { border-top-width: 1px; }
-
 .area-panel h3 {
   display: flex;
   align-items: center;
@@ -895,6 +893,8 @@ select[aria-invalid="true"] { border-color: var(--accent); }
   align-items: center;
 }
 
+.reviews-side { margin-top: 0.25rem; }
+
 .slim-trust {
   margin: 0 0 0.9rem;
   font-weight: 700;
@@ -926,7 +926,7 @@ select[aria-invalid="true"] { border-color: var(--accent); }
 a.badge-link:hover { text-decoration: underline; text-underline-offset: 0.15em; }
 .badge-todo { margin: 0; }
 
-.recall-end { max-width: 36rem; }
+.recall-end { max-width: none; }
 
 .footer {
   background: var(--surface-inverse);
@@ -1047,6 +1047,16 @@ body.bar-ready:not(.form-focus) .callbar {
   .nav { display: flex; margin-left: auto; }
   .callbar { display: none; }
   .footer { padding-bottom: 1.4rem; }
+}
+
+@media (min-width: 1024px) {
+  .reviews-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.85fr);
+    gap: 2rem;
+    align-items: start;
+  }
+  .reviews-side { margin-top: 0.35rem; }
 }
 
 @media (min-width: 960px) {
