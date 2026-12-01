@@ -1,6 +1,9 @@
 /* Set to false to remove the Nextdoor quote card. Defaults to true. */
 const SHOW_NEXTDOOR_QUOTE = true;
 
+/* Each photo slot is one img. data-sample on that slot shows its Sample photo chip.
+   Remove data-sample from a slot when the file there is Ken's own photo. */
+
 /* Preview only. The lead form never leaves this page. */
 (function () {
   var quote = document.getElementById("nextdoor-quote");

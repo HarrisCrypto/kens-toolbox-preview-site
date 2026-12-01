@@ -216,7 +216,7 @@ summary {
 
 @font-face {
   font-family: "Ken Display Fallback";
-  src: local("Arial");
+  src: local("Arial"), local("ArialMT"), local("Arimo"), local("Liberation Sans");
   size-adjust: 109.4%;
   ascent-override: 109.05%;
   descent-override: 26.42%;
@@ -225,7 +225,7 @@ summary {
 
 @font-face {
   font-family: "Ken Sans Fallback";
-  src: local("Arial");
+  src: local("Arial"), local("ArialMT"), local("Arimo"), local("Liberation Sans");
   size-adjust: 91.99%;
   ascent-override: 111.32%;
   descent-override: 43.48%;
@@ -384,8 +384,9 @@ a { color: var(--ink); }
 
 .section { padding: 4rem 0; }
 .band { background: var(--surface-2); }
-main p { max-width: 65ch; }
-.lede, .lead-line, main p.lede, main p.lead-line { font-size: 1.25rem; line-height: 1.5; max-width: 34rem; }
+main p { max-width: 47ch; }
+.lede, .lead-line, main p.lede, main p.lead-line { font-size: 1.25rem; line-height: 1.5; max-width: 29rem; }
+main p.demo-line { max-width: 27rem; }
 main p.trust-strip,
 main p.recall { max-width: none; }
 .dark strong { color: var(--ink-inverse); font-weight: 700; }
@@ -415,7 +416,7 @@ main p.recall { max-width: none; }
   position: sticky;
   top: 0;
   z-index: 50;
-  background: var(--surface);
+  background: var(--surface-inverse);
 }
 
 .ribbon {
@@ -424,13 +425,14 @@ main p.recall { max-width: none; }
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--surface-inverse);
-  color: var(--ink-inverse-soft);
+  background: var(--char-8);
+  color: var(--ink-inverse);
   text-align: center;
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   padding: 0.3rem 0.75rem;
+  border-bottom: 1px solid var(--char-6);
 }
 
 .header {
@@ -439,9 +441,12 @@ main p.recall { max-width: none; }
   gap: 0.5rem;
   height: var(--header-h);
   padding: 0 0.75rem;
-  border-bottom: 1px solid var(--line);
-  background: var(--surface);
+  border-bottom: 0;
+  background: var(--surface-inverse);
+  color: var(--ink-inverse);
 }
+
+.header :focus-visible { outline-color: var(--ink-inverse); }
 
 .brand {
   display: flex;
@@ -466,12 +471,12 @@ main p.recall { max-width: none; }
   line-height: 1;
   font-family: var(--display);
   font-weight: 600;
-  color: var(--ink);
+  color: var(--ink-inverse);
   white-space: nowrap;
 }
 
 .wm1 { font-size: 1.05rem; }
-.toolbox { color: var(--accent); }
+.toolbox { color: var(--crimson-5); }
 .wm2 { display: none; }
 
 .nav { display: none; }
@@ -484,10 +489,14 @@ main p.recall { max-width: none; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0 0.75rem;
+  padding: 0.65rem 0.75rem;
+  font-size: 1rem;
   font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink-inverse);
+  background: transparent;
   cursor: pointer;
-  border: 1px solid var(--line);
+  border: 1px solid var(--ink-inverse);
   border-radius: var(--radius-4);
 }
 .menu summary::-webkit-details-marker { display: none; }
@@ -497,8 +506,8 @@ main p.recall { max-width: none; }
   right: 0;
   z-index: 60;
   min-width: 11rem;
-  background: var(--surface);
-  border: 1px solid var(--line);
+  background: var(--surface-inverse);
+  border: 1px solid var(--ink-inverse);
   border-radius: var(--radius-4);
   display: flex;
   flex-direction: column;
@@ -511,11 +520,12 @@ main p.recall { max-width: none; }
   padding: 0 1rem;
   text-decoration: none;
   font-weight: 600;
-  color: var(--ink);
+  color: var(--ink-inverse);
 }
+.menu nav a:hover { background: var(--char-8); }
 
 .nav a {
-  color: var(--ink);
+  color: var(--ink-inverse);
   text-decoration: none;
   font-weight: 600;
   min-height: 48px;
@@ -636,17 +646,39 @@ main p.recall { max-width: none; }
 
 .hero-photo { background: var(--char-8); }
 
-.hero-photo > .grade {
+.hero-photo picture,
+.tile picture { display: block; }
+
+.hero-photo > .grade,
+.hero-photo picture .grade {
   display: block;
   width: 100%;
   height: auto;
 }
 
+.hero-cap {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 1;
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  margin: 0;
+  background: var(--surface-inverse);
+  color: var(--ink-inverse);
+  font-weight: 700;
+  padding: 0.35rem 0.55rem;
+  border-radius: var(--radius-4);
+}
+
 .photo-chip {
+  display: none;
   position: absolute;
   left: 1rem;
   top: 1rem;
+  z-index: 1;
   margin: 0;
+  max-width: none;
   background: var(--surface-inverse);
   color: var(--ink-inverse);
   font-size: 0.8rem;
@@ -655,16 +687,7 @@ main p.recall { max-width: none; }
   border-radius: var(--radius-4);
 }
 
-.stamp {
-  position: absolute;
-  left: 1rem;
-  bottom: 1rem;
-  width: 5.5rem;
-  height: 5.5rem;
-  border-radius: var(--radius-pill);
-  background: var(--surface);
-  outline: 0.375rem solid var(--surface-inverse);
-}
+[data-sample] > .photo-chip { display: block; }
 
 .hero-photo { position: relative; }
 
@@ -690,7 +713,7 @@ main p.recall { max-width: none; }
   gap: 1rem 0.75rem;
 }
 
-.tile { margin: 0; min-width: 0; }
+.tile { position: relative; margin: 0; min-width: 0; }
 
 .tile img,
 .grade {
@@ -737,7 +760,7 @@ main p.recall { max-width: none; }
 
 .svc-list .icon { color: var(--ink); align-self: start; margin-top: 0.15rem; }
 .svc-list h3 { margin: 0; }
-.svc-list p { margin: 0; max-width: 65ch; }
+.svc-list p { margin: 0; max-width: 47ch; }
 
 .steps {
   list-style: none;
@@ -847,7 +870,7 @@ select[aria-invalid="true"] { border-color: var(--accent); }
   font-size: 1rem;
 }
 
-.demo-line { margin-top: 0.75rem; max-width: 40rem; }
+.demo-line { margin-top: 0.75rem; max-width: 27rem; }
 
 .thanks { border-left: 4px solid var(--ink); }
 .thanks h3 { font-size: 1.6rem; }
@@ -871,13 +894,6 @@ select[aria-invalid="true"] { border-color: var(--accent); }
   display: grid;
   gap: 1.1rem;
   align-items: start;
-}
-
-.about-badge {
-  width: 140px;
-  height: 140px;
-  border-radius: var(--radius-pill);
-  background: var(--surface);
 }
 
 .text-link {
@@ -965,7 +981,7 @@ select[aria-invalid="true"] { border-color: var(--accent); }
   color: var(--ink);
 }
 
-.lead-line { max-width: 34rem; }
+.lead-line { max-width: 29rem; }
 
 .badges {
   display: flex;
@@ -1017,10 +1033,12 @@ a.badge-link:hover { text-decoration: underline; text-underline-offset: 0.15em; 
 }
 
 .identity a,
-.footer .mail {
+.footer .mail,
+.footer .social {
   display: inline-flex;
   align-items: center;
   min-height: 48px;
+  font-weight: 700;
 }
 
 .footer a {
@@ -1029,6 +1047,13 @@ a.badge-link:hover { text-decoration: underline; text-underline-offset: 0.15em; 
   text-decoration: none;
   display: inline;
   overflow-wrap: anywhere;
+}
+
+.footer a.social {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  font-weight: 700;
 }
 
 .footer a:hover { text-decoration: underline; text-underline-offset: 0.15em; }
@@ -1091,8 +1116,6 @@ body.bar-ready:not(.form-focus) .callbar {
 @media (min-width: 720px) {
   .form-grid { grid-template-columns: 1fr 1fr; column-gap: 0.9rem; }
   .span-2 { grid-column: 1 / -1; }
-  .about-grid { grid-template-columns: 180px minmax(0, 1fr); gap: 1.5rem; }
-  .about-badge { width: 180px; height: 180px; }
   .area-grid { grid-template-columns: 1.1fr 1fr; }
   .steps { grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; }
   .svc-list li { grid-template-columns: 24px 14rem minmax(0, 1fr); align-items: start; }
@@ -1109,7 +1132,7 @@ body.bar-ready:not(.form-focus) .callbar {
     font-size: 0.68rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--ink-soft);
+    color: var(--ink-inverse-soft);
   }
   .nav { display: flex; margin-left: auto; }
   .menu { display: none; }
@@ -1155,7 +1178,8 @@ h2::before {
     padding: 2rem 1.5rem 2rem 0;
   }
   .hero-photo { grid-column: 3; position: relative; min-height: 460px; }
-  .hero-photo > .grade {
+  .hero-photo picture { position: absolute; inset: 0; }
+  .hero-photo picture .grade {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -1172,7 +1196,7 @@ h2::before {
     align-items: center;
     min-height: 48px;
     margin-left: 0.75rem;
-    color: var(--ink);
+    color: var(--ink-inverse);
     font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
