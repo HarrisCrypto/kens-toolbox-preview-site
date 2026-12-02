@@ -2,7 +2,7 @@
   --c-primary:#9e1b32; --c-primary-strong:#7d1226; --c-ink:#14130f; --c-ink-soft:#3f3a31;
   --c-muted:#5f5a4e; --c-paper:#f4f0e6; --c-paper-2:#ece6d7; --c-on-dark:#f6f2e9; --c-brass:#7a5a1e; --c-white:#ffffff;
   --r-sm:2px; --r-md:10px; --s-sm:8px; --s-md:16px; --s-lg:32px; --s-xl:64px;
-  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif; --sans:"Barlow",system-ui,Arial,sans-serif; --mono:ui-monospace,Menlo,monospace;
+  --display:"Barlow Condensed","Barlow Condensed Fallback","Arial Narrow",Arial,sans-serif; --sans:"Barlow","Barlow Fallback",system-ui,Arial,sans-serif; --mono:ui-monospace,Menlo,monospace;
   --g:clamp(20px,5vw,72px);
 }
 *{box-sizing:border-box}
@@ -258,3 +258,7 @@ header.solid{top:0}
 .bar.off{transform:translateY(100%);visibility:hidden}
 /* menu clears the sticky bar */
 .navd{padding-bottom:calc(54px + 3rem + env(safe-area-inset-bottom))}
+
+/* v2-fix1: menu Close sits above the overlay */
+body.nav-open header{z-index:90}
+body.nav-open .burger{position:relative;z-index:91}
