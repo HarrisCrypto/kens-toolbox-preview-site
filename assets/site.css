@@ -260,5 +260,9 @@ header.solid{top:0}
 .navd{padding-bottom:calc(54px + 3rem + env(safe-area-inset-bottom))}
 
 /* v2-fix1: menu Close sits above the overlay */
-body.nav-open header{z-index:90}
+/* v2-fix2: opaque chrome over the preview strip + header while the menu is open;
+   the drawer starts below that height so labels never run under the logo or CTA. */
+body.nav-open .pv{position:fixed;top:0;left:0;right:0;z-index:92;background:var(--c-ink)}
+body.nav-open header{z-index:90;position:fixed;top:0;left:0;right:0;background:var(--c-ink);padding-top:var(--pv-h,29px);min-height:var(--nav-chrome,102px)}
 body.nav-open .burger{position:relative;z-index:91}
+body.nav-open .navd{top:var(--nav-chrome,102px);padding-top:.75rem;scroll-padding-top:.75rem}
